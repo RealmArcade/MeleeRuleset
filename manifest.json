@@ -9,7 +9,15 @@
   "Attribution_SourceMap": [],
   "IsTestVersion": false,
   "Assets": {
-    "Animation": null,
+    "Animation": {
+      "Bored - Standing Around Bored Idle.ranim": "1959208c023156ced292286a89c646c75dbd7cd70ad0cd16aeaf4b68f67fafbd",
+      "Death - Death From Standing Idle.ranim": "46f3a52c06b56b126012ac75397d5f3c093f1d08c344f7e954648c3df257868d",
+      "Heavy Weapon Swing - Two Handed Heavy Weapon Swing.ranim": "4e4e01a042128bdbfdd72e19d8397c6a26cb86eba65486c1a843ed7981ab579d",
+      "Magic Spell Casting - Casting A Spell With One Hand.ranim": "9774c9cbd0a23876d4a3438f794beb6a8a6c4c0fd49605e7c76f12ac6753464f",
+      "Northern Soul Floor Spin - Northern Soul Dance Spin On Floor.ranim": "8738f39026322dcf5d06f8c5676c25fa6eaa0111d1643612cdd512158d3e12a5",
+      "Standard Walk - Standard Walk.ranim": "54b3360ee4eb2026dc824fa510b330a9f91565088a4ee92ccf2dd7202db29326",
+      "Upward Thrust - Upward Weapon Thrust.ranim": "f7e5ae04ed7a0a6fc2e00f41bf0e3844d2f53fa87c28037467c4ada271c65bca"
+    },
     "Building": {
       "dark_tower_keep.rmesh": "de35add5928138e2aafbbe6a773091773e98a47aa062b859f81622d85231a061",
       "dark_tower_keep_1.rmesh": "5a7921a44e850a7d0f0cb6b9391c2259e3fcdc701e8d5e753e951fdc0f8d553d",
@@ -18,13 +26,41 @@
       "ice_castle_1.rmesh": "911b78347244bc9a7ebaf6961622d9319d0e90d3c2ab18a2da7672d97df3a14e",
       "scroll_and_scroll_holder.rmesh": "f7d8b7d1105cd1bebf18c7a2b38e44d79114bf0108920d21252b6f01b1110bc3",
       "timber_framed_house.rmesh": "ba91635b292724e33f89b8134cc62e33bc8338c9bc8a20811523c520233f3e53",
-      "watch_tower_building.rmesh": "42f8c6210b2575ead9eea7a3a4adad0838df5786fb220cca15ebc6d097b5fe74"
+      "watch_tower_building.rmesh": "42f8c6210b2575ead9eea7a3a4adad0838df5786fb220cca15ebc6d097b5fe74",
+      "crystal_shrine_building.rmesh": "b7fb71b07a3e1cbab3219ba4788c0d230f0cb9b7f201efd5d0f49e186f9a888b",
+      "fantasy_house_building.rmesh": "3518ea3765a0e3c477a7e0a31b4ba52ae1a723961413528eb0233c61f2b35949",
+      "signal_tower.rmesh": "85f1f718fd811700c828ca4113db1045f4716649df4a4dd08d4a50e15b5da696",
+      "smith_workshop.rmesh": "add1297e47bdb295445f6cc19db04dfea99859c08ac8d76ead3d6c828d56e202",
+      "stone_fortification_gate.rmesh": "854f7f13d806433097056a3c9a7be45234203cb24d5eace98963802cc7dd22dc",
+      "stone_guard_tower.rmesh": "0febcf4a9b68d6ec5a2b5a1441a75b2f3aa5ee485b0674ea0a73a258b2695cd3",
+      "tent_structure.rmesh": "2baded62601916048430c4afbf0f4c35969c54423203a51a25a94304bea9dbf2",
+      "wooden_huts.rmesh": "dca50284f868a5487c392e7db3f24ae5aaf1431999904c2f0d066c5840667744",
+      "wooden_scaffolding_structure.rmesh": "44816e17f98f43ea653d9d5ab155dff499fc7500ee6b7d6a7172f4be89d1590e",
+      "clock_tower_building.rmesh": "4ceb2c4e83accc95049c9e66c4e851a1edd6f751c523135a2247e9514a773024"
     },
     "Character": {
       "fantasy_warrior_unit_1.rmesh": "747923008cb07c9aafc7b001a1cb657b944f6c6e3ab25822b62834545ef22bb5",
-      "orc_warrior_7.rmesh": "9f6b267e4cd7e812ff232f22f8546375ac45ea2f3f19258c07436b534ed68926"
+      "orc_warrior_7.rmesh": "9f6b267e4cd7e812ff232f22f8546375ac45ea2f3f19258c07436b534ed68926",
+      "armored_knight_warrior_2.rmesh": "35b5c548c4acca92770888ff8dbcec020ad1f8648cd075416a5721332d1c3980",
+      "bearded_warrior_heavy_armor.rmesh": "4dfd1aefc2c98621ce2a9ed2fe3de7053a1658ec6196193c3c6028b094d78135",
+      "blue_royal_archer.rmesh": "2b5c567d340e5f4a6d92871daf8d69b51650512047b6a4c3f686e3d3e98bb9fc",
+      "cleric_monk_unit.rmesh": "d5d35a31ec891e8833bd915973c69e82e05de45eb0a2152926fa5acd81984d9e",
+      "construction_worker_unit.rmesh": "8aed3e66c09b9b2dadbb2278212b5d2fe1af977ac54353f46eb9818e6d16f5c8",
+      "dwarf_warrior_unit.rmesh": "748f069fcb3cbd03ca57a56e7b5ae3b3aa7a00676f6eb0a4ba16551224e53a90",
+      "paladin_hero_unit.rmesh": "aed2c23d58d0ed49925bf98827daaa38908bc4876153485e68999157b043694c",
+      "paladin_warrior.rmesh": "cdb0d890656a3bd85ea6e18bd586faf1c12b78d2ab571657ed6bae89860689e7",
+      "ranger_warrior_female.rmesh": "7a0e6d4b97fd3cd3d463e31810bce1fec8d9db7202551d0d41473b0e0d0730a1",
+      "sorceress_mage.rmesh": "1814b927f0d41eb26e219cb4d88b6b3682181fe155de53e5ff56f6a6e1780de8",
+      "war_beast_warrior.rmesh": "4a92549d912574b6f08d4956394a063ba486ac13005c44285ce16687f47430de",
+      "warrior_captain_unit.rmesh": "a956f79dedb30818656695adcc4f1a14bd0b79931cdfb6562823c896a742ae7c",
+      "warrior_giant.rmesh": "5378373a118f4c92db5a5773840e8622f60fab760e0ac52170cac8b6cfc0824e",
+      "warrior_soldier_unit.rmesh": "11446295cea09c72e697fe18a703f0b8faa91fa49f5fde804d09a54c7713d4cc",
+      "warrior_unit_2.rmesh": "31a8ffc2d8fa75477a8ae732f3b587dfce9c92dfc8c7e2bfe783ff20b6d39828"
     },
-    "Decal": null,
+    "Decal": {
+      "acid_drip.rtex": "303aa61310bae34e7f40ed4d2614d772e6fe3a313e1c2bcd7255c2f1c47a5884",
+      "arcane_spark.rtex": "af0f579d808584b4080c97ab2fe6d7a30e24cff6970a37de55ffe79819612aec"
+    },
     "Icon": {
       "ancient_scroll.rtex": "e1874445e35150235000a5a8266e78173fa7dd38e380dc6e8b7eeb0a4505121d",
       "blue_crusade_banner.rtex": "74306182958e661b6d073f3ffde2986c43c5f281ff2549e88ef89860fd8f3f59",
@@ -60,34 +96,100 @@
       "wooden_barrel.rtex": "328996f7ca0084693a848b648cbed1955e0ad7f85a5da3aa9c0f45ad655ea9c3",
       "wood_and_gold.rtex": "cdeae23d13bff78cf6758ab6fd1c3abcb8d523f11447a455afa780f998ec2686",
       "wood_logs.rtex": "5e6a8f4408f4f9e5b691a5bf7d6679bb3cb29c273def5f882afbff40ef8cef2c",
-      "worker_select.rtex": "a3a8e8d7eb76d83843d910f1ed57c95341da31262c88db065d9fbccfdfbf3d01"
+      "worker_select.rtex": "a3a8e8d7eb76d83843d910f1ed57c95341da31262c88db065d9fbccfdfbf3d01",
+      "ancient_archmage.rtex": "cdd53d9c20cc59c9cd123b563015e86185a5a61db493767b2c9d2dc756dfaf07",
+      "battle_axe.rtex": "81292ffb34faeec3d41947880ed5bb5287dbf3c6e98b73257d2d0685f4147de4",
+      "camp_tent.rtex": "cbf740d37e699595875128256b9e7bf27291006a47437f706e2813c4ca865f6e",
+      "castle.rtex": "059e4dcaa196be917529483b49c568d16ebf10548a326253a0d62466f0be8d1e",
+      "castle_tower.rtex": "a4e0e81ec67f7f1dfe19eb37f91e9b6e2fc765b4da6606622963d390966329fe",
+      "castle_tower_2.rtex": "046712bc5ccbaf92f9ce4ddcab10de6f2a2f81f306bb588b1547519940f951e2",
+      "castle_tower_3.rtex": "2ab757891fb03948e056498699b0548ea0e7ca925d2aa34a0e7c53b2d920845f",
+      "crystal_ore_mine.rtex": "89ee31b3439fbbabacd121317b140533ee9607bfb8b75a95b0c03f8e3316e080",
+      "forest_tree.rtex": "7bdda0dfefd15e78a92ac911585f45c523e76118903982bbb49ba0e08abb2d46",
+      "fortress_gate.rtex": "63b08e5322a6822494d1bca4ce6eacb090b90b47afa4415def78506a925f33cd",
+      "golden_hero_helmet.rtex": "6217051750f4d7fb954926215187b91677991357b88f236cef30f1322839d987",
+      "golden_warlord.rtex": "0d4618fa0e6c46b1a210345a1a99a833e52b15ea947d43e53bc5f313fbd66672",
+      "magic_bow.rtex": "7ce53ff6f41167a4e07d1e1b840ad1f26ae3a775e076c58d1adab4e43b23be35",
+      "stone_forge.rtex": "84a7e1c7100fadbda2f592df6b4fabb3ac27c06fcb23eac4e2c468b201a47d22",
+      "stone_giant.rtex": "6fab7e1f5ed1f92069a386abbefd9aa82f64804c7f426fed9e9c8abd66173fc3",
+      "tactical_tent.rtex": "cd2c36d1a90a0d3063c1c9bea35445c71474e3b56fd9ec73cdfafd04a62fe8a4",
+      "temple_gateway.rtex": "bb34353c00d4108569a3d1f55680c7ce120830723113162b397b2e868ebf939e",
+      "war_boar.rtex": "3eb6754e9c5b466c698c027e69640dcffce9c210cfcd6d5ea6fde6eb467b7a85",
+      "wooden_cannon.rtex": "38b6dcde2449c39c9b5e184712a7ee151b27fdad30d85ace787317b26b7cb5aa",
+      "wooden_pike.rtex": "4f9630658fe4ad619a9b5b6d0581ed2fcf7c8de16f5b3ce688f5b0f0741b4a4a",
+      "wooden_tower.rtex": "10fc5a62e838a04dfe2d7fdabc645fec326f2036b32e7985d26bf1bec249bb6e",
+      "victory_flag.rtex": "e117e306e33320b3591ee3b7b55a2fcac3aa29419b4c2c8d3e63768dca6eb8c0"
     },
     "Item": null,
-    "Music": null,
+    "Music": {
+      "dragon_tavern.raud": "a1f23039849a6f788c5b1540b1acfa0437bf52243a3b838076bc0a8f3b566c70"
+    },
     "Noise": null,
     "Prop": {
       "coniferous_tree_1.rmesh": "7d0eba4c717eda4b83c259d90d7bac95113b71fe6e5ab7e21bbf0c4c386ab714",
-      "gold_mine.rmesh": "6cac39609ebef0dc508dd1b68f76f5a4f7bcf3bcb9b540941dc4cf50caf0f92b"
+      "gold_mine.rmesh": "6cac39609ebef0dc508dd1b68f76f5a4f7bcf3bcb9b540941dc4cf50caf0f92b",
+      "ornate_spear_1.rmesh": "b93ae81237c0956a976d23b4c9d3e007020def4e6dc44b1294aa16d2ad9f83de",
+      "wooden_spear_2.rmesh": "5aa261917ddc28e195240080be1f386b069fcc65669be70c71149b375cb8bdd5",
+      "crystal_cluster_29.rmesh": "2abee4a7b80df38806b094205e78db7dc68c814f6a4a4d7afc393858e450b9f7",
+      "spiked_wooden_stake.rmesh": "722915e14b6fc455ad1f0aab42f89c9420f117fdb8cdf3532583f08c13903c06",
+      "palm_tree.rmesh": "b14f53c16bf7734dc70fe1febcc5caf41c4c291dcd0abb285f33e245b0aa965a"
     },
-    "Ribbon": null,
+    "Ribbon": {
+      "frost_shard_beam.rtex": "030e8a5d5a42bedab4d769cf1ab4e0b82ec48529a811d1508c9e3dc70b9423f0",
+      "magma_flow_lava_vein.rtex": "f1820082dff26a367759d1d1bbe38455341a633d81292fb8d038eaa8f063f22e"
+    },
     "Shader": null,
-    "Skybox": null,
-    "SoundEffect": null,
-    "Spritesheet": null,
-    "Terrain": null,
-    "vfx_radial": null,
-    "vfx_vertical": null,
+    "Skybox": {
+      "jade_shrine.rtex": "128fbaed7adbb0d6fd54edb36808fcc3991b478a927e144323d7896cae71c93e",
+      "star_reach.rtex": "9c7fb6d80ea74d61b11cfc9ccddf072aa187c80cd4ac46b3d16ff3a83c1e2790"
+    },
+    "SoundEffect": {
+      "achievement_unlock_chime.raud": "d9479e8f7a3a87d69d0c4c6d171c6f03b599e69726224b88897c02ced2b2a76d",
+      "orc_victory_howl.raud": "ce430e441d0d7867fb5eef4b26a1c157bd8a2899aba4ddf03309cf67885c94db"
+    },
+    "Spritesheet": {
+      "arcane_surge_sheet.rtex": "614bdba93d3ca573a77fcc606bb547a7b7fcbcfe30668651b26bb8ac786a55ba",
+      "ash_burst_sheet.rtex": "ea5511b9c483a73fcfb6ea7bf622dca2eb14c7540dac3b80e532e45c92624b6c",
+      "blaze_streak_sheet.rtex": "2aac286280e299ebfe6521548cfd3d8e02690252b1993bfcb557bb188c21a630",
+      "solar_flare_sheet.rtex": "f95cda0ad135fdaefa243d2f269844ad003c7c0ad9de2434ca4ad57dc5fb16a9"
+    },
+    "Terrain": {
+      "abyssal_trench_void_clay.rtex": "064401b38722dc19bb221dd752669264307817843d994c563b23df744dc79574",
+      "ancient_jungle_mossy_stone.rtex": "ae03d453928fbc21692b825a56c46055d2ebad7ac20976fdddbff00021c31e1d",
+      "ancient_jungle_overgrown_path.rtex": "fb435a844e25897385139b550782eef607376867383c37a40b561f5441b8bf16",
+      "deep_trench_dense_mud.rtex": "0056c30011d6c77b5ce99f02b66242ad3ad61387dabd835e968761166cfc26c0",
+      "dusty_canyon_granite_basin.rtex": "8d9ee0f675da18c163203195dadae03e4e977c44f4f92d40a5e2307c99e3bc2b",
+      "dusty_canyon_scarce_soil.rtex": "0cc6ae7bb5673aef49a72e8184a65cf49b8e3738467bfca3f473e8cecd17fa9a",
+      "frozen_tundra_mud.rtex": "0933fd0245f9e5b04e6a1a3c42293b1b7f4e4be6017bd3c61a9542787fc4e5cd",
+      "magma_chambers_burning_ember.rtex": "681df5309e33a5b2a6381e3cce04400319c168c6cfcd284973d5d7cfc4979ead",
+      "mangrove_swamp_bog_grass.rtex": "173d0f2adaf4eca95e8bb6d42e607ef1760569508e6eff699295be22ba3028c9",
+      "petrified_forest_gray_granite.rtex": "3c1a5ecf5a101afc84c0d2f13637e0be1ecf2686cdd94ea505957c9c020afdcd",
+      "submerged_city_hydro_glass.rtex": "d67a54f6ae66a154762a02d45ea1aeacdafca10acf1baa7665a3122959fd6071",
+      "sunken_reef_acid_pool.rtex": "9c5e913254eea652c018f317d8b611363aa9c892463ec555e9111334ea71a78e",
+      "sunken_ruins_crushed_granite.rtex": "3ad4acf903ce22ac4f0e63292a54eab33d41925397dd583ddc6b031c6120af09",
+      "sunken_ruins_mossy_stone.rtex": "49d9eede5248d1d943fdf5a53a946030257674ae8340778b7ea361c71fe8f98f",
+      "sunken_ruins_reef_stone.rtex": "ddfb7e71368f597e4681c81fbf51d02960dd509cf5f701e8937f7c326f88cd53",
+      "whispering_woods_soft_grass.rtex": "1d10489a5786a9309e187a1515ad53d3a8e2dd1dc00555aadf004e0c2ae502b9"
+    },
+    "vfx_radial": {
+      "mineral_geology_prism_dust.rtex": "a33d49399d4efe50d75cc6f0ec346a2220e44391dd89ebeef5bdbe057db1acd0",
+      "mineral_geology_ruby_vein.rtex": "85ee93bc84aed073acae97dab21f12869f4b7dcf864b6e5fb55ee61632b76553"
+    },
+    "vfx_vertical": {
+      "crystal_lattice_growth.rtex": "6011d6a6ad52b92899c1c774474df2bd53397f3435e149e81417c1d35ba916d8",
+      "weapon_fins_venom_flick.rtex": "9621354263c65c0a1f4187d3311282b623fce2546082be4544b8763fe926d8a5"
+    },
     "Other": {
       ".generate_metadata.py": "a15f3cac178fd6847ef609bd6dbca50bb2ed4fd3bb2b18b1368e19471915284f",
       ".gitignore": "40c45db7143984eb7d56f23445fe9d84a1280d107a3d333b0c490cdd38d3bf9e",
       "AGENTS.md": "ebc79b6c6b89f845701b5190a5283dc2dc13fe726cdaac04f4cddd7b6c5535a5",
       "Directory.Build.targets": "7424a53a847319e9ea56b8b31bc476b685d84b940eabfaa3a17ef2fa9bfe20b3",
-      "LICENSE.md": "cf7660fe2a1e73d981dd627c1f47b53992d3135f14dd6fdd3b7d87cd4c1daa05",
-      "MapScript.cs": "500434b82c4eaf389ecc275a349bf1af88130af59c6155795a8a30f2a96954bc",
-      "MapScript.csproj": "f0e2e3698d2c152cf4362eb414f2f1f413faee74302c744fb5731d5baa2cbed9",
+      "LICENSE.md": "d3834b5021d97985e5b2a7a12a32387f4ba9cfd6a7756f2d60313a3d0da5ae02",
+      "MapScript.cs": "166a80300a9561f6a197aab7bfe9fd6fbab948f3f73ecb8f98818ada1a6518c8",
+      "MapScript.csproj": "02b9ff14caeeac2b36852195ac84b704d3f12f51b43b28c9b872bea22cdda22d",
       "MapScript.DamageAffinity.cs": "7ed07c09f85c523116d462a459f9fc22c82f7fdb34843570a082a07d10ccb4e9",
       "MapScript.Instructions.cs": "2c49c0285fda7c0d153ec40f842e8664721e68c8a46651d9ed7866c659a06d94",
-      "metadata.json": "48efc1e40ec1380cc74ff8ccc5529d23dde0a5ab82df5ad8ae26aaf660de6416",
+      "metadata.json": "464a21c677c0345fb0864518ab7ce5c1741007f6264e0ca486dd2a714e3ed5e1",
       "NuGet.config": "2211ce92e32f9c93bc98f9172c70cae0d41e5fe750e3a28a245eb754e6c3a389",
       "README.md": "4e59e6e2e0f1c17e0d4218a64dab0ff83824769339bd0dfd0dde5c22d8849de3",
       "realm_lldb.py": "7a1f12b546518397e27af3c14c9f9f036e78d176d1b04a1a66b228055fea7db4",

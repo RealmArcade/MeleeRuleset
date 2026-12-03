@@ -1,0 +1,33 @@
+{
+  "Width": 128,
+  "Depth": 128,
+  "Units": [],
+  "Props": [],
+  "Decals": [],
+  "Items": [],
+  "Vfx": [],
+  "CameraBoundsLeft": -128,
+  "CameraBoundsRight": 128,
+  "CameraBoundsTop": -128,
+  "CameraBoundsBottom": 128,
+  "SkyboxPath": "Assets/skyboxes/jade_shrine.png",
+  "Coordinates": [],
+  "SpawnAnchors": [
+    {
+      "Player": 1,
+      "CoordinateName": "Base_Player1"
+    },
+    {
+      "Player": 2,
+      "CoordinateName": "Base_Player2"
+    },
+    {
+      "Player": 3,
+      "CoordinateName": "Base_Player3"
+    },
+    {
+      "Player": 4,
+      "CoordinateName": "Base_Player4"
+    }
+  ]
+}

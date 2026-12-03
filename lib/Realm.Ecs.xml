@@ -2179,6 +2179,22 @@
             </summary>
             <param name="slots">The number of slots every unit of the match may use, clamped to the storage the inventory holds.</param>
         </member>
+        <member name="M:Realm.Ecs.Services.MapRulesCatalog.SetUnitTypeReceivesConsumables(System.String,System.Boolean)">
+            <summary>
+                States whether units of one type may be handed a consumable, which is what a map that sells potions or elixirs
+                reads to keep them off the units it never meant to receive one.
+            </summary>
+            <param name="definitionId">The unit definition identifier the rule applies to, matched exactly and case-insensitively.</param>
+            <param name="receives">Whether units of that type accept a consumable.</param>
+        </member>
+        <member name="M:Realm.Ecs.Services.MapRulesCatalog.UnitTypeReceivesConsumables(System.String)">
+            <summary>
+                Answers whether units of one type accept a consumable. Every type accepts one unless the map said otherwise, so
+                a map that never states the rule plays exactly as it did before the rule existed.
+            </summary>
+            <param name="definitionId">The unit definition identifier to ask about.</param>
+            <returns>Whether a unit of that type may be given a consumable.</returns>
+        </member>
         <member name="M:Realm.Ecs.Services.MapRulesCatalog.SetUnitBarVisibility(System.Boolean,System.Boolean,System.Boolean)">
             <summary>
                 Chooses which parts of a unit's overhead plate the match draws. Any combination is a valid plate: the bars
@@ -3823,6 +3839,26 @@
         <member name="F:Realm.Ecs.MatchShroudMode.Full">
             <summary>Hides the ground itself until one of a player's units has walked over it.</summary>
         </member>
+        <member name="T:Realm.Ecs.MinimapColorMode">
+            <summary>
+                Selects which of a minimap's two colourings a stated colour applies to. The minimap draws a player's units in one
+                of two schemes, and a colour stated for one of them does not change the other: <see cref="F:Realm.Ecs.MinimapColorMode.PlayerColors" /> paints
+                every player in the colour it was given, and <see cref="F:Realm.Ecs.MinimapColorMode.TeamColors" /> paints the map by relation to the screen
+                looking at it - the player this screen holds, that player's allies and its enemies - so a map that wants one of its
+                players drawn differently in only one of those two readings states it under that reading alone.
+            </summary>
+        </member>
+        <member name="F:Realm.Ecs.MinimapColorMode.TeamColors">
+            <summary>
+                The scheme that paints a player by its relation to the screen looking at it: the player this screen holds, the
+                players allied to it, and the players hostile to it.
+            </summary>
+        </member>
+        <member name="F:Realm.Ecs.MinimapColorMode.PlayerColors">
+            <summary>
+                The scheme that paints every player in its own colour, which is the colour its seat states.
+            </summary>
+        </member>
         <member name="T:Realm.Ecs.PlayerId">
             <summary>
             Identifies a player slot in the running match by its zero-based index.
@@ -3921,6 +3957,18 @@
         </member>
         <member name="F:Realm.Ecs.PlayerRosterSlot.ColorRgba">
             <summary>The slot's colour packed as 0xRRGGBBAA, matching the colour the lobby publishes for its seat.</summary>
+        </member>
+        <member name="F:Realm.Ecs.PlayerRosterSlot.MinimapPlayerColorRgba">
+            <summary>
+                The colour this slot's units are drawn in on a minimap that paints each player in its own colour, packed as
+                0xRRGGBBAA, or zero while the map stated none and the slot keeps the colour its seat was given.
+            </summary>
+        </member>
+        <member name="F:Realm.Ecs.PlayerRosterSlot.MinimapTeamColorRgba">
+            <summary>
+                The colour this slot's units are drawn in on a minimap that paints players by their relation to the screen
+                looking at it, packed as 0xRRGGBBAA, or zero while the map stated none.
+            </summary>
         </member>
         <member name="F:Realm.Ecs.PlayerRosterSlot.FactionLocked">
             <summary>Whether the slot's faction may no longer be changed.</summary>
