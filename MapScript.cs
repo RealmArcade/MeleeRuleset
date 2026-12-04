@@ -73,6 +73,12 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	private const string WorkerShrineBuffId = "buff/worker_shrine";
 	private const string WorkerSignalBuffId = "buff/worker_signal";
 	private const string WorkerBastionBuffId = "buff/worker_bastion";
+	private const string WorkerFencingHallBuffId = "buff/worker_fencing_hall";
+	private const string WorkerRaiderCampBuffId = "buff/worker_raider_camp";
+	private const string WorkerHarpoonLodgeBuffId = "buff/worker_harpoon_lodge";
+	private const string WorkerEmberCloisterBuffId = "buff/worker_ember_cloister";
+	private const string WorkerArbalestWorkshopBuffId = "buff/worker_arbalest_workshop";
+	private const string WorkerDrumTowerBuffId = "buff/worker_drum_tower";
 	private const string DeepGranariesWorkerBuffId = "buff/deep_granaries_worker";
 	private const float CinderMarkDamagePerSecond = 6f;
 	private const float CinderfieldRadius = 5f;
@@ -92,6 +98,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	private const float BulwarkNexusCoefficient = 1f;
 	private const float HeroRepairHealthPercentPerSecond = 0.03f;
 	private const string BulwarkBuffId = "buff/bulwark";
+	private const int StewardCapacityBonus = 1;
 	private const string WorkerCrewBuffIcon = "res://Assets/UI/golden_hammers.webp";
 
 	private const float RelicCost = 100f;
@@ -147,8 +154,8 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		string[] WorkerBuffIds,
 		string WorkerBuffSummary);
 
-	private static readonly string[] HeroTemplateIds = { "hero/vale", "hero/sable", "hero/corvus" };
-	private static readonly string[] HeroFactionNames = { "Vale", "Sable", "Corvus" };
+	private static readonly string[] HeroTemplateIds = { "hero/vale", "hero/sable", "hero/corvus", "hero/rook", "hero/alma" };
+	private static readonly string[] HeroFactionNames = { "Vale", "Sable", "Corvus", "Rook", "Alma" };
 	private static readonly string[] RelicIds =
 	{
 		"item/sigil_of_the_wall",
@@ -156,7 +163,13 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		"item/spiked_barricades",
 		"item/deep_granaries",
 		"item/wardens_writ",
-		"item/muster_bell"
+		"item/muster_bell",
+		"item/sigil_of_the_flank",
+		"item/quartermasters_ledger",
+		"item/warded_plate",
+		"item/hunters_purse",
+		"item/deep_cellars",
+		"item/relentless_march"
 	};
 
 	private static readonly string[] RelicNames =
@@ -166,7 +179,13 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		"Spiked Barricades",
 		"Deep Granaries",
 		"Warden's Writ",
-		"Muster Bell"
+		"Muster Bell",
+		"Sigil of the Flank",
+		"Quartermaster's Ledger",
+		"Warded Plate",
+		"Hunter's Purse",
+		"Deep Cellars",
+		"Relentless March"
 	};
 
 	private static readonly string[] RelicTooltips =
@@ -176,7 +195,13 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		"Owned buildings return 25% of the damage they take. Costs 100 gold and occupies one of the hero's six relic slots.",
 		"Workers gain 10% attack. Costs 100 gold and occupies one of the hero's six relic slots.",
 		"All owned units suffer 10% shorter debuff durations. Costs 100 gold and occupies one of the hero's six relic slots.",
-		"Soldier recharge is 10% faster. Costs 100 gold and occupies one of the hero's six relic slots."
+		"Soldier recharge is 10% faster. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"Flank-formation soldiers gain 10% maximum health. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"All owned soldiers gain 8% attack. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"All owned units gain +1 armor and +1 magic resistance. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"All owned units pay 10% more gold when they kill. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"All owned buildings gain 10% maximum health. Costs 100 gold and occupies one of the hero's six relic slots.",
+		"All owned units gain 6% movement speed. Costs 100 gold and occupies one of the hero's six relic slots."
 	};
 
 	private static readonly string[] RelicIcons =
@@ -186,10 +211,16 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		"spiked_wooden_barrier.rtex",
 		"wooden_barrel.rtex",
 		"feather_quill.rtex",
-		"magic_bell.rtex"
+		"magic_bell.rtex",
+		"flame_guardian_shield.rtex",
+		"golden_scroll.rtex",
+		"holy_shield.rtex",
+		"gold_bag_11.rtex",
+		"wooden_crate.rtex",
+		"magic_boots.rtex"
 	};
 
-	private static readonly string[] RelicHotkeys = { "1", "2", "3", "4", "5", "6" };
+	private static readonly string[] RelicHotkeys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "Z", "X" };
 
 	private static readonly SoldierProfile[] SoldierProfiles =
 	{
@@ -201,7 +232,13 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		new("unit/bolt_thrower", "building/bolt_foundry", 2, 1, 30f, 14f, SoldierFormation.Back, SoldierTargetingRule.TankShredder, "siege_cannon.rtex"),
 		new("unit/mender", "building/mender_shrine", 4, 2, 26f, 12f, SoldierFormation.Back, SoldierTargetingRule.Standard, "magic_healing_light.rtex"),
 		new("unit/standard_bearer", "building/signal_post", 3, 2, 28f, 12f, SoldierFormation.Flank, SoldierTargetingRule.Standard, "blue_crusade_banner.rtex"),
-		new("unit/warder", "building/vigil_bastion", 3, 2, 26f, 12f, SoldierFormation.Front, SoldierTargetingRule.Standard, "defensive_shield.rtex")
+		new("unit/warder", "building/vigil_bastion", 3, 2, 26f, 12f, SoldierFormation.Front, SoldierTargetingRule.Standard, "defensive_shield.rtex"),
+		new("unit/duelist", "building/fencing_hall", 5, 2, 24f, 12f, SoldierFormation.Front, SoldierTargetingRule.Assassin, "crossed_swords_1.rtex"),
+		new("unit/raider", "building/raider_camp", 7, 3, 18f, 12f, SoldierFormation.Flank, SoldierTargetingRule.Assassin, "dagger_down.rtex"),
+		new("unit/harpooner", "building/harpoon_lodge", 4, 2, 26f, 13f, SoldierFormation.Flank, SoldierTargetingRule.TankShredder, "blooded_thorn_spear.rtex"),
+		new("unit/ash_adept", "building/ember_cloister", 5, 2, 22f, 13f, SoldierFormation.Back, SoldierTargetingRule.Standard, "blue_magic_flame.rtex"),
+		new("unit/arbalestier", "building/arbalest_workshop", 3, 1, 30f, 14f, SoldierFormation.Back, SoldierTargetingRule.TankShredder, "skull_arrow.rtex"),
+		new("unit/drummer", "building/drum_tower", 4, 2, 24f, 12f, SoldierFormation.Flank, SoldierTargetingRule.Standard, "paw_drums.rtex")
 	};
 
 	private static readonly string[] HallWorkerBuffs = { WorkerHallBuffId };
@@ -213,6 +250,12 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	private static readonly string[] ShrineWorkerBuffs = { WorkerShrineBuffId };
 	private static readonly string[] SignalWorkerBuffs = { WorkerSignalBuffId };
 	private static readonly string[] BastionWorkerBuffs = { WorkerBastionBuffId };
+	private static readonly string[] FencingWorkerBuffs = { WorkerFencingHallBuffId };
+	private static readonly string[] RaiderWorkerBuffs = { WorkerRaiderCampBuffId };
+	private static readonly string[] HarpoonWorkerBuffs = { WorkerHarpoonLodgeBuffId };
+	private static readonly string[] EmberWorkerBuffs = { WorkerEmberCloisterBuffId };
+	private static readonly string[] ArbalestWorkerBuffs = { WorkerArbalestWorkshopBuffId };
+	private static readonly string[] DrumWorkerBuffs = { WorkerDrumTowerBuffId };
 
 	private static readonly BuildingProfile[] BuildingProfiles =
 	{
@@ -224,7 +267,13 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		new("building/sling_camp", "ability/raise_slinger", "ability/raise_worker_sling_camp", 16f, 3, 3, 20f, "wood", SlingWorkerBuffs, "+10% attack"),
 		new("building/mender_shrine", "ability/raise_mender", "ability/raise_worker_mender_shrine", 26f, 1, 1, 40f, "gold", ShrineWorkerBuffs, "+1 armor, +15% move speed"),
 		new("building/signal_post", "ability/raise_standard_bearer", "ability/raise_worker_signal_post", 28f, 2, 1, 30f, "gold", SignalWorkerBuffs, "+25% attack"),
-		new("building/vigil_bastion", "ability/raise_warder", "ability/raise_worker_vigil_bastion", 26f, 2, 1, 35f, "gold", BastionWorkerBuffs, "+2 armor, +10% health")
+		new("building/vigil_bastion", "ability/raise_warder", "ability/raise_worker_vigil_bastion", 26f, 2, 1, 35f, "gold", BastionWorkerBuffs, "+2 armor, +10% health"),
+		new("building/fencing_hall", "ability/raise_duelist", "ability/raise_worker_fencing_hall", 24f, 2, 2, 30f, "gold", FencingWorkerBuffs, "+15% attack"),
+		new("building/raider_camp", "ability/raise_raider", "ability/raise_worker_raider_camp", 18f, 3, 3, 18f, "gold", RaiderWorkerBuffs, "+10% move speed"),
+		new("building/harpoon_lodge", "ability/raise_harpooner", "ability/raise_worker_harpoon_lodge", 26f, 2, 2, 22f, "wood", HarpoonWorkerBuffs, "+25% attack, -10% move speed"),
+		new("building/ember_cloister", "ability/raise_ash_adept", "ability/raise_worker_ember_cloister", 22f, 2, 2, 24f, "gold", EmberWorkerBuffs, "+1 magic resistance, +10% attack"),
+		new("building/arbalest_workshop", "ability/raise_arbalestier", "ability/raise_worker_arbalest_workshop", 30f, 2, 2, 26f, "wood", ArbalestWorkerBuffs, "+30% attack"),
+		new("building/drum_tower", "ability/raise_drummer", "ability/raise_worker_drum_tower", 24f, 2, 1, 30f, "gold", DrumWorkerBuffs, "+20% attack")
 	};
 
 	private readonly int[] _statedManaMax = new int[EcsSharedMemory.MAX_ENTITIES];
@@ -233,7 +282,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	private readonly int[] _soldierCounts = new int[SoldierProfiles.Length];
 	private readonly int[] _capacityCounts = new int[SoldierProfiles.Length];
 
-	private static readonly float[] ConstructionSecondsByProfile = { 30f, 30f, 30f, 30f, 30f, 30f, 35f, 35f, 35f };
+	private static readonly float[] ConstructionSecondsByProfile = { 30f, 30f, 30f, 30f, 30f, 30f, 35f, 35f, 35f, 30f, 30f, 30f, 30f, 35f, 35f };
 
 	private readonly byte[] _draftOpen = new byte[EcsSharedMemory.MAX_PLAYERS];
 	private readonly int[] _draftOptionCounts = new int[EcsSharedMemory.MAX_PLAYERS];
@@ -276,7 +325,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	private readonly ulong[] _bulwarkStates = new ulong[EcsSharedMemory.MAX_PLAYERS];
 	private readonly ulong[] _buildingBulwarkStates = new ulong[EcsSharedMemory.MAX_ENTITIES];
 	private readonly float[] _lastAlertTimes = new float[EcsSharedMemory.MAX_PLAYERS];
-	private readonly byte[] _relicFlags = new byte[EcsSharedMemory.MAX_PLAYERS];
+	private readonly ushort[] _relicFlags = new ushort[EcsSharedMemory.MAX_PLAYERS];
 	private readonly byte[] _burningFromMark = new byte[EcsSharedMemory.MAX_ENTITIES];
 	private readonly float[] _cinderMarkDamage = new float[EcsSharedMemory.MAX_ENTITIES];
 	private readonly byte[] _cinderfieldActive = new byte[EcsSharedMemory.MAX_PLAYERS];
@@ -336,6 +385,21 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		api.RegisterBuffModifier(WorkerBastionBuffId, "Armor", false, 2f);
 		api.RegisterBuffModifier(WorkerBastionBuffId, "MaxHp", true, 0.1f);
 		api.RegisterBuffModifier(DeepGranariesWorkerBuffId, "Attack", true, 0.1f);
+
+		api.RegisterBuffModifier("buff/hamstring", "MovementSpeed", true, -0.3f);
+		api.RegisterBuffModifier("buff/smoke_step", "MovementSpeed", true, 0.2f);
+		api.RegisterBuffModifier("buff/smoke_step", "Evasion", false, 0.2f);
+		api.RegisterBuffModifier("buff/war_drums", "AttackSpeed", true, 0.15f);
+		api.RegisterBuffModifier("buff/steady_hands", "AttackSpeed", true, 0.2f);
+
+		api.RegisterBuffModifier(WorkerFencingHallBuffId, "Attack", true, 0.15f);
+		api.RegisterBuffModifier(WorkerRaiderCampBuffId, "MovementSpeed", true, 0.1f);
+		api.RegisterBuffModifier(WorkerHarpoonLodgeBuffId, "Attack", true, 0.25f);
+		api.RegisterBuffModifier(WorkerHarpoonLodgeBuffId, "MovementSpeed", true, -0.1f);
+		api.RegisterBuffModifier(WorkerEmberCloisterBuffId, "MagicResistance", false, 1f);
+		api.RegisterBuffModifier(WorkerEmberCloisterBuffId, "Attack", true, 0.1f);
+		api.RegisterBuffModifier(WorkerArbalestWorkshopBuffId, "Attack", true, 0.3f);
+		api.RegisterBuffModifier(WorkerDrumTowerBuffId, "Attack", true, 0.2f);
 
 		for (int index = 0; index < _lastAlertTimes.Length; index++)
 		{
@@ -631,7 +695,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 			if (unit.IsBuilding)
 			{
 				int grantedProfile = FindProfileIndexByBuilding(unit.TemplateID);
-				if (grantedProfile >= 0) _capacityCounts[grantedProfile] += ScaledCapacity(grantedProfile);
+				if (grantedProfile >= 0) _capacityCounts[grantedProfile] += ScaledCapacity(playerIndex, grantedProfile);
 				continue;
 			}
 
@@ -658,7 +722,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 
 			int profileIndex = FindProfileIndexByBuilding(building.TemplateID);
 			int maintainedWorkers = CountWorkersOfBuilding(owned, building.UniqueId);
-			PublishMaintainedCapacity(api, owned, building, profileIndex, maintainedWorkers, profile.WorkerCapacity);
+			PublishMaintainedCapacity(api, playerIndex, owned, building, profileIndex, maintainedWorkers, profile.WorkerCapacity);
 			bool soldierRoom = _soldierCounts[profileIndex] < _capacityCounts[profileIndex];
 			bool workerRoom = maintainedWorkers < profile.WorkerCapacity;
 
@@ -675,7 +739,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	///     order and its level buffs belong to. Each reading is written only when it changes, because a panel refreshes
 	///     every tick and building the same string every tick would be wasted work.
 	/// </summary>
-	private void PublishMaintainedCapacity(IGameAPI api, ReadOnlySpan<UnitId> owned, UnitId building, int profileIndex, int maintainedWorkers, int workerCapacity)
+	private void PublishMaintainedCapacity(IGameAPI api, int playerIndex, ReadOnlySpan<UnitId> owned, UnitId building, int profileIndex, int maintainedWorkers, int workerCapacity)
 	{
 		int maintainedSoldiers = 0;
 		for (int index = 0; index < owned.Length; index++)
@@ -687,7 +751,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 			maintainedSoldiers++;
 		}
 
-		int soldierCapacity = ScaledCapacity(profileIndex);
+		int soldierCapacity = ScaledCapacity(playerIndex, profileIndex);
 		int soldierReading = maintainedSoldiers * 1024 + soldierCapacity;
 		if (_publishedMaintainedSoldiers[building.UniqueId] != soldierReading)
 		{
@@ -1900,6 +1964,26 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	}
 
 	/// <summary>
+	///     Answers how many soldiers of one profile a building supports for one seat. The Steward's Roll Call
+	///     fields one more of every type, which is the breadth its hero trades for.
+	/// </summary>
+	/// <param name="playerIndex">The seat that owns the building.</param>
+	/// <param name="profileIndex">The index of the soldier profile in <see cref="SoldierProfiles" />.</param>
+	/// <returns>The capacity one building of that profile grants its owner.</returns>
+	private int ScaledCapacity(int playerIndex, int profileIndex)
+	{
+		int capacity = ScaledCapacity(profileIndex);
+		return IsStewardHero(playerIndex) ? capacity + StewardCapacityBonus : capacity;
+	}
+
+	private bool IsStewardHero(int playerIndex)
+	{
+		if (playerIndex < 0 || playerIndex >= EcsSharedMemory.MAX_PLAYERS) return false;
+
+		return _heroTemplateIndices[playerIndex] == 4;
+	}
+
+	/// <summary>
 	///     Answers how many productions a building of one profile stores, after the host's production multiplier has been applied.
 	/// </summary>
 	/// <param name="profileIndex">The index of the soldier profile in <see cref="SoldierProfiles" />.</param>
@@ -2592,7 +2676,7 @@ public partial class MapScript : IWasmModule, ILobbyScript
 
 	private void RestoreRelicsToHero(IGameAPI api, int playerIndex, UnitId hero)
 	{
-		byte flags = _relicFlags[playerIndex];
+		ushort flags = _relicFlags[playerIndex];
 		for (int index = 0; index < RelicIds.Length; index++)
 		{
 			if ((flags & (1 << index)) == 0) continue;
@@ -2610,11 +2694,11 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		UnitId hero = new(heroEntityId);
 		if (hero.IsDead) return;
 
-		byte previousFlags = _relicFlags[playerIndex];
-		byte flags = 0;
+		ushort previousFlags = _relicFlags[playerIndex];
+		ushort flags = 0;
 		for (int index = 0; index < RelicIds.Length; index++)
 		{
-			if (hero.HasItem(RelicIds[index])) flags |= (byte)(1 << index);
+			if (hero.HasItem(RelicIds[index])) flags |= (ushort)(1 << index);
 		}
 
 		_relicFlags[playerIndex] = flags;
@@ -2635,6 +2719,20 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		if ((flags & (1 << 3)) != 0 && (previousFlags & (1 << 3)) == 0)
 		{
 			ApplyDeepGranaries(api, player);
+		}
+
+		// The six relics past the original set are all per-unit rules, so one loop applies whichever of them the
+		// purchase just added to units that are already on the field. New units pick them up as they spawn.
+		for (int index = 6; index < RelicIds.Length; index++)
+		{
+			if ((flags & (1 << index)) == 0) continue;
+			if ((previousFlags & (1 << index)) != 0) continue;
+
+			ReadOnlySpan<UnitId> owned = player.GetUnits();
+			for (int ownedIndex = 0; ownedIndex < owned.Length; ownedIndex++)
+			{
+				ApplyRelicToUnit(api, index, owned[ownedIndex]);
+			}
 		}
 	}
 
@@ -2706,6 +2804,15 @@ public partial class MapScript : IWasmModule, ILobbyScript
 
 				api.AddStatModifier(unit, "MaxMana", false, ManaPerProduction, "innate/standing_ledger");
 				break;
+			case 3:
+				// Blood in the Water is a payout rule rather than a fighting stat, so everything that can kill carries
+				// it. Rook throws for himself and the army collects on the same terms.
+				api.AddStatModifier(unit, "BountyMultiplier", true, 0.1f, "innate/blood_in_the_water");
+				break;
+			case 4:
+				// Roll Call is fielded through the capacity reading rather than a stat on a unit, so there is nothing
+				// to stamp here. ScaledCapacity adds the extra slot to this seat's buildings.
+				break;
 		}
 	}
 
@@ -2713,21 +2820,69 @@ public partial class MapScript : IWasmModule, ILobbyScript
 	{
 		if (!unit.IsValid) return;
 
-		byte flags = _relicFlags[playerIndex];
-		if ((flags & (1 << 0)) != 0 && IsFrontFormationSoldier(unit.TemplateID))
+		// Every owned relic is a rule about units, so each one is asked rather than listed here: the two recharges
+		// and the refund are read where they are spent instead of stamped on a unit.
+		ushort flags = _relicFlags[playerIndex];
+		for (int index = 0; index < RelicIds.Length; index++)
 		{
-			api.SetUnitMaxHealth(unit, unit.MaxHealth * 1.1f);
-		}
+			if ((flags & (1 << index)) == 0) continue;
 
-		if ((flags & (1 << 4)) != 0)
+			ApplyRelicToUnit(api, index, unit);
+		}
+	}
+
+	/// <summary>
+	///     Applies one relic to one unit. A relic that has no per-unit rule is not listed here: Courier's Knot,
+	///     Spiked Barricades and Muster Bell are read where their recharge or their damage lands.
+	/// </summary>
+	/// <param name="api">The game API.</param>
+	/// <param name="relicIndex">The relic's index in <see cref="RelicIds" />.</param>
+	/// <param name="unit">The unit receiving the relic's rule.</param>
+	private void ApplyRelicToUnit(IGameAPI api, int relicIndex, UnitId unit)
+	{
+		if (!unit.IsValid || unit.IsDead) return;
+
+		switch (relicIndex)
 		{
-			api.AddStatModifier(unit, "Tenacity", false, 0.1f, "relic/wardens_writ");
+			case 0:
+				if (!IsFrontFormationSoldier(unit.TemplateID)) return;
+
+				api.SetUnitMaxHealth(unit, unit.MaxHealth * 1.1f);
+				return;
+			case 4:
+				api.AddStatModifier(unit, "Tenacity", false, 0.1f, "relic/wardens_writ");
+				return;
+			case 6:
+				if (!IsFlankFormationSoldier(unit.TemplateID)) return;
+
+				api.SetUnitMaxHealth(unit, unit.MaxHealth * 1.1f);
+				return;
+			case 7:
+				if (!IsSoldier(unit)) return;
+
+				api.AddStatModifier(unit, "Attack", true, 0.08f, "relic/quartermasters_ledger");
+				return;
+			case 8:
+				api.AddStatModifier(unit, "Armor", false, 1f, "relic/warded_plate");
+				api.AddStatModifier(unit, "MagicResistance", false, 1f, "relic/warded_plate");
+				return;
+			case 9:
+				api.AddStatModifier(unit, "BountyMultiplier", true, 0.1f, "relic/hunters_purse");
+				return;
+			case 10:
+				if (!unit.IsBuilding) return;
+
+				api.SetUnitMaxHealth(unit, unit.MaxHealth * 1.1f);
+				return;
+			case 11:
+				api.AddStatModifier(unit, "MovementSpeed", true, 0.06f, "relic/relentless_march");
+				return;
 		}
 	}
 
 	private float ResolveRechargeMultiplier(int playerIndex)
 	{
-		byte flags = _relicFlags[playerIndex];
+		ushort flags = _relicFlags[playerIndex];
 		float multiplier = 1f;
 		if ((flags & (1 << 1)) != 0) multiplier *= 0.9f;
 		if ((flags & (1 << 5)) != 0) multiplier *= 0.9f;
@@ -2777,8 +2932,26 @@ public partial class MapScript : IWasmModule, ILobbyScript
 
 	private static bool IsFrontFormationSoldier(string templateId)
 	{
+		return IsFormationSoldier(templateId, SoldierFormation.Front);
+	}
+
+	private static bool IsFlankFormationSoldier(string templateId)
+	{
+		return IsFormationSoldier(templateId, SoldierFormation.Flank);
+	}
+
+	private static bool IsFormationSoldier(string templateId, SoldierFormation formation)
+	{
 		int profileIndex = FindProfileIndexBySoldier(templateId);
-		return profileIndex >= 0 && SoldierProfiles[profileIndex].Formation == SoldierFormation.Front;
+		return profileIndex >= 0 && SoldierProfiles[profileIndex].Formation == formation;
+	}
+
+	private bool IsSoldier(UnitId unit)
+	{
+		if (unit.IsHero || unit.IsBuilding) return false;
+		if (_workerBuildingOf[unit.UniqueId] > 0) return false;
+
+		return FindProfileIndexBySoldier(unit.TemplateID) >= 0;
 	}
 
 	private static int FindProfileIndexBySoldier(string templateId)
