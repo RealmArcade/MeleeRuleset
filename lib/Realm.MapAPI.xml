@@ -799,6 +799,29 @@
             Defines the safe, public API exposed to map scripts to interact with the game engine.
             </summary>
             <summary>
+                The key-binding surface a map may drive: which physical key casts which ability on which unit, so a mode whose
+                control scheme is a key held down - steering a vehicle, holding a throttle, charging a shot - is something the map
+                states for itself instead of something the engine assumes about the map it is running.
+            </summary>
+            <remarks>
+                <para>
+                    Every member is opt-in: a map that binds no key leaves the player's keyboard exactly as it was, and the engine
+                    itself never binds a key. A binding belongs to one player's screen, so the seat racing a vehicle keeps its own
+                    controls while the seats watching are unaffected.
+                </para>
+                <para>
+                    A binding is a pair of abilities rather than one: pressing the key casts the first and letting it go casts the
+                    second, which is what a control that acts for as long as it is held needs. Either id may be empty, and an empty
+                    id casts nothing for that half of the press.
+                </para>
+                <para>
+                    A binding casts on the unit the map names, through the same cast an ability card uses, so what the ability
+                    costs, how long it takes to come back and what it does are all settled by the authority as they always are. A
+                    binding lasts until <see cref="M:Realm.MapAPI.IGameAPI.ClearPlayerKeyBindings(System.Int32)" /> is called or the same key is bound again for that
+                    player, so a map that binds a control for a race clears it before the seat plays anything else.
+                </para>
+            </remarks>
+            <summary>
             Defines the safe, public API exposed to map scripts to interact with the game engine.
             </summary>
             <summary>
@@ -877,14 +900,16 @@
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.RegisterCustomBotDecision(System.Int32,System.String,System.String,System.Single[],System.Numerics.Vector3,System.String)">
             <summary>
-            Registers a map-defined custom candidate action for evaluation by the bot utility decision loop.
+            Registers a map-defined custom candidate action for evaluation by the bot utility decision loop. While a seat
+            holds at least one registered candidate the bot scores only those, because they carry their own feature vector
+            and its own weights; the genre scan resumes once the map clears them.
             </summary>
             <param name="playerIndex">The zero-based player slot index.</param>
-            <param name="actionId">The unique action identifier.</param>
+            <param name="actionId">The unique action identifier, reported back to <see cref="E:Realm.MapAPI.IGameAPI.OnBotCustomActionExecuted"/> when the candidate executes.</param>
             <param name="intent">The action intent category (e.g., "Build", "Cast", "Transact", "Interact").</param>
             <param name="featureVector">The normalized feature vector scored against the AI weights.</param>
             <param name="position">The target world coordinate for the action.</param>
-            <param name="payload">Optional metadata or argument string passed when the action executes.</param>
+            <param name="payload">The identifier a decision policy pins this candidate by, so a tool can force the candidate named <c>unit/tidecaller</c> with <c>fixed-once:unit/tidecaller</c>. It is reported back to <see cref="E:Realm.MapAPI.IGameAPI.OnBotCustomActionExecuted"/> beside the action id.</param>
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.ClearCustomBotDecisions(System.Int32)">
             <summary>
@@ -1093,6 +1118,37 @@
         <member name="M:Realm.MapAPI.IGameAPI.ResetMapCameraBoundaries(System.Int32)">
             <summary>
             Resets the specified player's camera movement boundaries back to the map default boundaries (alias for <see cref="M:Realm.MapAPI.IGameAPI.ResetPlayerCameraBounds(System.Int32)"/>).
+            </summary>
+            <param name="playerIndex">Zero-based player slot index.</param>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.SetPlayerCameraFollowUnit(System.Int32,Realm.Ecs.UnitId,System.Single,System.Single,System.Single,System.Single,System.Boolean,System.Single,System.Boolean)">
+            <summary>
+            Attaches the specified player's camera to follow a target unit with configurable distance, height offset, angles, and smoothing.
+            Pass <see cref="F:Realm.Ecs.UnitId.Invalid"/> to stop following while keeping current camera settings, or call <see cref="M:Realm.MapAPI.IGameAPI.ResetPlayerCamera(System.Int32)"/> to restore defaults.
+            </summary>
+            <param name="playerIndex">Zero-based player slot index.</param>
+            <param name="unit">The unit to follow, or <see cref="F:Realm.Ecs.UnitId.Invalid"/> to clear the follow target.</param>
+            <param name="distance">Horizontal distance away from the followed unit in world units.</param>
+            <param name="heightOffset">Vertical offset above the followed unit's position in world units.</param>
+            <param name="pitchDegrees">Camera pitch angle in degrees (negative values look downward, e.g. -25 for chase view or -55 for RTS view).</param>
+            <param name="yawOffsetDegrees">Horizontal yaw angle in degrees (world yaw when <paramref name="alignToUnitFacing"/> is false, or offset relative to unit facing when true).</param>
+            <param name="alignToUnitFacing">True to orient the camera behind the unit's facing direction; false to use a fixed world yaw.</param>
+            <param name="smoothing">Follow interpolation responsiveness in units per second; zero or negative snaps immediately.</param>
+            <param name="lockCameraInput">True to prevent manual player camera panning, zooming, and rotation while active.</param>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.SetPlayerCameraView(System.Int32,System.Single,System.Single,System.Single,System.Boolean)">
+            <summary>
+            Configures the specified player's camera orientation, height, and input lock state without attaching to a unit.
+            </summary>
+            <param name="playerIndex">Zero-based player slot index.</param>
+            <param name="yawDegrees">Target horizontal yaw angle in degrees.</param>
+            <param name="pitchDegrees">Target vertical pitch angle in degrees.</param>
+            <param name="height">Target camera height in world units.</param>
+            <param name="lockCameraInput">True to prevent manual player camera panning, zooming, and rotation.</param>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.ResetPlayerCamera(System.Int32)">
+            <summary>
+            Resets the specified player's camera follow target, orientation, height, and input lock back to default RTS controls.
             </summary>
             <param name="playerIndex">Zero-based player slot index.</param>
         </member>
@@ -1358,6 +1414,8 @@
             </summary>
             <param name="unit">The unit to animate.</param>
             <param name="animationName">The animation name (e.g., "Idle", "Labor", "Attack").</param>
+            <remarks>Prefix a clip name with <c>Loop:</c> to keep playing it across automatic action changes.
+            Sending a regular clip name releases the loop and resumes automatic selection.</remarks>
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.SetUnitHandAttachment(Realm.Ecs.UnitId,System.String,System.String)">
             <summary>
@@ -1973,6 +2031,35 @@
             Triggered when a ground loot item is collected by a unit. Passes the collected loot item and the collecting unit.
             </summary>
         </member>
+        <member name="M:Realm.MapAPI.IGameAPI.BindPlayerKeyToAbility(System.Int32,Realm.Ecs.UnitId,System.String,System.String,System.String)">
+            <summary>
+                Binds one key, on one player's screen, to a pair of abilities cast on a unit.
+            </summary>
+            <param name="playerIndex">Zero-based player slot index whose screen reads the key.</param>
+            <param name="unit">The unit both abilities are cast on.</param>
+            <param name="key">
+                The key by the name printed on it: a single letter or digit, or a name such as Space, Left, Right, Up, Down,
+                Shift, Tab, Enter, Escape, or F1 to F12. A name the screen does not recognise is refused and logged, so a
+                binding is never silently placed on a key the player did not expect.
+            </param>
+            <param name="pressAbilityId">The ability cast while the key goes down, or an empty string to cast nothing.</param>
+            <param name="releaseAbilityId">The ability cast when the key comes back up, or an empty string to cast nothing.</param>
+            <remarks>
+                Binding a key that is already bound replaces that binding, which is how a map moves a control from one ability
+                to another without clearing the whole set. The key is read as a plain press: a combination that starts with
+                Ctrl or Alt belongs to the player's own commands and is left alone.
+            </remarks>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.ClearPlayerKeyBindings(System.Int32)">
+            <summary>
+                Clears every key this map bound for one player's screen.
+            </summary>
+            <param name="playerIndex">Zero-based player slot index whose bindings are cleared.</param>
+            <remarks>
+                Clearing is the map giving the keyboard back: the keys it bound return to whatever the player's own commands do
+                with them. A map that binds keys for a section of play is expected to clear them when that section ends.
+            </remarks>
+        </member>
         <member name="M:Realm.MapAPI.IGameAPI.AddItemToUnit(Realm.Ecs.UnitId,System.String)">
             <summary>
             Adds an item archetype to the specified unit's inventory. An item granted this way is bound to the unit that
@@ -2054,25 +2141,6 @@
             <param name="unit">The unit identifier.</param>
             <param name="buffId">The buff identifier.</param>
             <returns>True if active; otherwise, false.</returns>
-        </member>
-        <member name="M:Realm.MapAPI.IGameAPI.SetLeaderboardVisible(System.String,System.Boolean)">
-            <summary>
-            Declares the default leaderboard board used by maps that publish a single table.
-            </summary>
-            <param name="title">The header title of the leaderboard.</param>
-            <param name="visible">True to display the leaderboard, false to hide it.</param>
-        </member>
-        <member name="M:Realm.MapAPI.IGameAPI.SetLeaderboardValue(System.String,System.String)">
-            <summary>
-            Sets or updates a value on the leaderboard.
-            </summary>
-            <param name="label">The row label (e.g. player name or score metric).</param>
-            <param name="value">The value to display.</param>
-        </member>
-        <member name="M:Realm.MapAPI.IGameAPI.ClearLeaderboard">
-            <summary>
-            Clears every leaderboard board and its rows.
-            </summary>
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.SetLeaderboardBoard(System.String,System.String,System.Boolean)">
             <summary>
@@ -2160,15 +2228,6 @@
             </remarks>
             <param name="title">Short heading shown in the menu's ordering selector, such as "Drafting".</param>
             <param name="body">The page text shown under the selector. BBCode is allowed, so a page can bold a term or list its rules.</param>
-        </member>
-        <member name="M:Realm.MapAPI.IGameAPI.AddLeaderboardRow(System.String,System.String,System.Nullable{System.Numerics.Vector3})">
-            <summary>
-            Appends a new row to the default leaderboard board with the given label and value.
-            Must call <see cref="M:Realm.MapAPI.IGameAPI.SetLeaderboardVisible(System.String,System.Boolean)"/> first to make the panel visible.
-            </summary>
-            <param name="label">Row label text.</param>
-            <param name="value">Row value text.</param>
-            <param name="color">Optional RGB tint for the label text.</param>
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.SpawnLootItem(System.String,System.Numerics.Vector2,System.Int32,System.Single)">
             <summary>
@@ -2405,6 +2464,23 @@
             <param name="coordinate">The coordinate bounding region.</param>
             <param name="pathingFlags">The movement-type pathing flags to test (defaults to Ground).</param>
             <returns>True if the specified flags are blocked; false if passable.</returns>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.GetTerrainHeight(System.Single,System.Single)">
+            <summary>
+            Samples the terrain surface elevation (Y coordinate) at the specified 2D world coordinates (X, Z).
+            </summary>
+            <param name="worldX">The world X coordinate.</param>
+            <param name="worldZ">The world Z coordinate.</param>
+            <returns>The terrain surface height at that position, or 0 if terrain data is unavailable.</returns>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.IsPointPassable(System.Single,System.Single,Realm.MapAPI.PathingFlags)">
+            <summary>
+            Checks whether a single world point (X, Z) is passable for at least one of the specified movement flags.
+            </summary>
+            <param name="worldX">The world X coordinate.</param>
+            <param name="worldZ">The world Z coordinate.</param>
+            <param name="pathingFlags">The movement-type pathing flags to test (defaults to Ground).</param>
+            <returns>True if the point is passable for the specified flags; otherwise, false.</returns>
         </member>
         <member name="P:Realm.MapAPI.IGameAPI.PlayerCount">
             <summary>
@@ -2764,6 +2840,16 @@
             </summary>
             <param name="unitTypeId">The unit or building type identifier.</param>
             <returns>A read-only list of ability identifiers configured for the unit type (never null).</returns>
+        </member>
+        <member name="M:Realm.MapAPI.IGameAPI.GetUnitTypeStat(System.String,System.String)">
+            <summary>
+            Retrieves one declared template statistic of a unit or building type, exactly as the map's unit definitions
+            write it and before any per-unit upgrade, item or buff modifies it. A map uses it to value a type without
+            spawning one, for example to let a bot compare two heroes it is choosing between.
+            </summary>
+            <param name="unitTypeId">The unit or building type identifier.</param>
+            <param name="statName">The declared statistic name: for example <c>MaxHp</c>, <c>Armor</c>, <c>Attack</c>, <c>AttackCooldown</c>, <c>MovementSpeed</c>, <c>Range</c>, <c>MaxMana</c>, <c>ManaRegen</c> or one of the attribute names such as <c>Strength</c>.</param>
+            <returns>The declared value, or zero when the type or the statistic name is unknown.</returns>
         </member>
         <member name="M:Realm.MapAPI.IGameAPI.GetUnitName(System.String)">
             <summary>
@@ -3940,6 +4026,31 @@
             <param name="colorRgba">The colour, packed as 0xRRGGBBAA, or zero to clear the statement.</param>
             <returns>Whether the authority took the order.</returns>
         </member>
+        <member name="M:Realm.MapAPI.ILobbyAPI.SetPlayerProxyOwner(System.Int32,System.Int32)">
+            <summary>
+                States that one player index stands in for another, which is how a map says that a player it drives itself
+                carries a real player's army.
+            </summary>
+            <remarks>
+                <para>
+                    The minimap that paints players by their relation to the screen looking at it reads a standing-in index as
+                    the player it stands in for: on that player's own screen it is drawn as that player is - white - and on every
+                    other screen it follows that player's own standing, so it is blue on an ally's screen and red on an enemy's.
+                    Without this statement such an index is judged by its own relations, which is why it would otherwise read as
+                    an ally on the screen of the player whose army it carries.
+                </para>
+                <para>
+                    The minimap that paints every player in its own colour is not affected: it keeps drawing each index in the
+                    colour it states, so a map that wants a standing-in index drawn in the colour of the player it stands in for
+                    states that colour through <see cref="M:Realm.MapAPI.ILobbyAPI.SetPlayerColor(System.Int32,System.UInt32)" /> as well. The statement is a lobby order, so it
+                    reaches the screens sitting in this lobby; an index outside the roster is refused, and an owner of zero clears
+                    the statement.
+                </para>
+            </remarks>
+            <param name="playerIndex">The player index that stands in for another.</param>
+            <param name="ownerPlayerIndex">The player index it stands in for, or zero to clear the statement.</param>
+            <returns>Whether the authority took the order.</returns>
+        </member>
         <member name="M:Realm.MapAPI.ILobbyAPI.SetColorLocked(System.Int32,System.Boolean)">
             <summary>Locks or unlocks the slot's colour.</summary>
             <param name="playerIndex">The player slot.</param>
@@ -4371,6 +4482,16 @@
             <param name="colorRgba">The colour, packed as 0xRRGGBBAA, or zero to clear the statement.</param>
             <returns>Whether the authority took the order.</returns>
         </member>
+        <member name="M:Realm.MapAPI.LobbyAPI_WasmModule.SetPlayerProxyOwner(System.Int32,System.Int32)">
+            <summary>
+                States that one player index stands in for another, or clears the statement when the owner is zero. The minimap
+                that paints players by their relation to the screen then draws the standing-in index as the player it stands in
+                for. A slot outside the roster, an owner outside it and an index standing in for itself all place no order.
+            </summary>
+            <param name="playerIndex">The player index that stands in for another.</param>
+            <param name="ownerPlayerIndex">The player index it stands in for, or zero to clear the statement.</param>
+            <returns>Whether the authority took the order.</returns>
+        </member>
         <member name="M:Realm.MapAPI.LobbyAPI_WasmModule.IsColorLocked(System.Int32)">
             <summary>Whether the slot's colour may no longer be changed.</summary>
             <param name="playerIndex">The player slot.</param>
@@ -4530,6 +4651,12 @@
             <param name="playerIndex">The player index.</param>
             <param name="mode">The scheme, as the value of the minimap colour mode enum.</param>
             <param name="colorRgba">The colour, packed as 0xRRGGBBAA, or zero to clear the statement.</param>
+            <returns>Whether the authority accepted the order.</returns>
+        </member>
+        <member name="M:Realm.MapAPI.LobbyImports.SetPlayerProxyOwner(System.Int32,System.Int32)">
+            <summary>Places the order that states one player index stands in for another, or clears the statement.</summary>
+            <param name="playerIndex">The player index that stands in for another.</param>
+            <param name="ownerPlayerIndex">The player index it stands in for, or zero to clear the statement.</param>
             <returns>Whether the authority accepted the order.</returns>
         </member>
         <member name="M:Realm.MapAPI.LobbyImports.AddMatchSetting(System.Int32,System.Int32,System.String,System.String,System.Int32)">
@@ -4929,6 +5056,15 @@
         <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.ResetCameraBounds(Realm.Ecs.PlayerId)">
             <inheritdoc cref="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.ResetCameraBounds"/>
         </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.FollowUnitWithCamera(Realm.Ecs.PlayerId,Realm.Ecs.UnitId,System.Single,System.Single,System.Single,System.Single,System.Boolean,System.Single,System.Boolean)">
+            <inheritdoc cref="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.FollowUnitWithCamera(Realm.Ecs.UnitId,System.Single,System.Single,System.Single,System.Single,System.Boolean,System.Single,System.Boolean)"/>
+        </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.SetCameraView(Realm.Ecs.PlayerId,System.Single,System.Single,System.Single,System.Boolean)">
+            <inheritdoc cref="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.SetCameraView(System.Single,System.Single,System.Single,System.Boolean)"/>
+        </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.ResetCamera(Realm.Ecs.PlayerId)">
+            <inheritdoc cref="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.ResetCamera"/>
+        </member>
         <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.SetHudElementVisible(Realm.Ecs.PlayerId,Realm.Ecs.HudElement,System.Boolean)">
             <inheritdoc cref="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.SetHudElementVisible(Realm.Ecs.HudElement,System.Boolean)"/>
         </member>
@@ -5195,6 +5331,33 @@
         <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.ResetCameraBounds">
             <summary>
             Resets this player's camera movement boundaries back to the map default boundaries.
+            </summary>
+        </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.FollowUnitWithCamera(Realm.Ecs.UnitId,System.Single,System.Single,System.Single,System.Single,System.Boolean,System.Single,System.Boolean)">
+            <summary>
+            Attaches this player's camera to follow a target unit with configurable distance, height offset, angles, and smoothing.
+            </summary>
+            <param name="unit">The unit to follow, or <see cref="F:Realm.Ecs.UnitId.Invalid"/> to stop following.</param>
+            <param name="distance">Horizontal distance away from the followed unit in world units.</param>
+            <param name="heightOffset">Vertical offset above the followed unit in world units.</param>
+            <param name="pitchDegrees">Camera pitch angle in degrees (negative tilts downward).</param>
+            <param name="yawOffsetDegrees">Horizontal yaw angle in degrees (or offset relative to unit facing when <paramref name="alignToUnitFacing"/> is true).</param>
+            <param name="alignToUnitFacing">True to orient the camera behind the unit's facing direction; false to use a fixed world yaw.</param>
+            <param name="smoothing">Follow interpolation responsiveness in units per second; zero or negative snaps immediately.</param>
+            <param name="lockCameraInput">True to prevent manual player camera panning, zooming, and rotation while active.</param>
+        </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.SetCameraView(System.Single,System.Single,System.Single,System.Boolean)">
+            <summary>
+            Configures this player's camera orientation, height, and input lock state without attaching to a unit.
+            </summary>
+            <param name="yawDegrees">Target horizontal yaw angle in degrees.</param>
+            <param name="pitchDegrees">Target vertical pitch angle in degrees.</param>
+            <param name="height">Target camera height in world units.</param>
+            <param name="lockCameraInput">True to prevent manual player camera panning, zooming, and rotation.</param>
+        </member>
+        <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.ResetCamera">
+            <summary>
+            Resets this player's camera follow target, orientation, height, and input lock back to default RTS controls.
             </summary>
         </member>
         <member name="M:Realm.MapAPI.PlayerIdScriptExtensions.&lt;G&gt;$D7C44EFF2AC4D0D0A28132E4CD7E1F57.SetHudElementVisible(Realm.Ecs.HudElement,System.Boolean)">
