@@ -9,9 +9,8 @@ namespace Realm.Maps;
 
 public static class UnitIds
 {
-	public const string Vale = "hero/vale";
+	public const string Worker = "unit/worker";
 	public const string Sable = "hero/sable";
-	public const string Corvus = "hero/corvus";
 	public const string Shieldbearer = "unit/shieldbearer";
 	public const string Axeman = "unit/axeman";
 	public const string SpearMilitia = "unit/spear_militia";
@@ -21,9 +20,21 @@ public static class UnitIds
 	public const string Mender = "unit/mender";
 	public const string StandardBearer = "unit/standard_bearer";
 	public const string Warder = "unit/warder";
+	public const string Duelist = "unit/duelist";
+	public const string Raider = "unit/raider";
+	public const string Harpooner = "unit/harpooner";
+	public const string AshAdept = "unit/ash_adept";
+	public const string Arbalestier = "unit/arbalestier";
+	public const string Drummer = "unit/drummer";
+	public const string Corvus = "hero/corvus";
+	public const string Vale = "hero/vale";
+	public const string Rook = "hero/rook";
+	public const string Alma = "hero/alma";
 	public const string CrestBoar = "unit/crest_boar";
+	public const string DuskWolf = "unit/dusk_wolf";
+	public const string MireStalker = "unit/mire_stalker";
+	public const string CragSentinel = "unit/crag_sentinel";
 	public const string RidgeGiant = "unit/ridge_giant";
-	public const string Worker = "unit/worker";
 }
 
 public static class BuildingIds
@@ -39,6 +50,12 @@ public static class BuildingIds
 	public const string MenderShrine = "building/mender_shrine";
 	public const string SignalPost = "building/signal_post";
 	public const string VigilBastion = "building/vigil_bastion";
+	public const string FencingHall = "building/fencing_hall";
+	public const string RaiderCamp = "building/raider_camp";
+	public const string HarpoonLodge = "building/harpoon_lodge";
+	public const string EmberCloister = "building/ember_cloister";
+	public const string ArbalestWorkshop = "building/arbalest_workshop";
+	public const string DrumTower = "building/drum_tower";
 }
 
 public static class ResourceIds
@@ -88,10 +105,58 @@ public static class AbilityIds
 	public const string RaiseWarder = "ability/raise_warder";
 	public const string RaiseWorkerVigilBastion = "ability/raise_worker_vigil_bastion";
 	public const string Gather = "ability/gather";
+	public const string RaiseDuelist = "ability/raise_duelist";
+	public const string RaiseWorkerFencingHall = "ability/raise_worker_fencing_hall";
+	public const string RaiseRaider = "ability/raise_raider";
+	public const string RaiseWorkerRaiderCamp = "ability/raise_worker_raider_camp";
+	public const string RaiseHarpooner = "ability/raise_harpooner";
+	public const string RaiseWorkerHarpoonLodge = "ability/raise_worker_harpoon_lodge";
+	public const string RaiseAshAdept = "ability/raise_ash_adept";
+	public const string RaiseWorkerEmberCloister = "ability/raise_worker_ember_cloister";
+	public const string RaiseArbalestier = "ability/raise_arbalestier";
+	public const string RaiseWorkerArbalestWorkshop = "ability/raise_worker_arbalest_workshop";
+	public const string RaiseDrummer = "ability/raise_drummer";
+	public const string RaiseWorkerDrumTower = "ability/raise_worker_drum_tower";
+	public const string EmberBolt = "ability/ember_bolt";
+	public const string WarDrums = "ability/war_drums";
+	public const string Hamstring = "ability/hamstring";
+	public const string SmokeStep = "ability/smoke_step";
+	public const string Cull = "ability/cull";
+	public const string CallTheLevy = "ability/call_the_levy";
+	public const string SteadyHands = "ability/steady_hands";
+	public const string SecondWind = "ability/second_wind";
+	public const string InnateBloodInTheWater = "ability/innate_blood_in_the_water";
+	public const string InnateRollCall = "ability/innate_roll_call";
 }
 
 public static class WeaponIds
 {
+	public const string LineholderBlade = "weapon/lineholder_blade";
+	public const string AshcallerEmberWand = "weapon/ashcaller_ember_wand";
+	public const string QuartermasterCrossbow = "weapon/quartermaster_crossbow";
+	public const string ShieldWallHammer = "weapon/shield_wall_hammer";
+	public const string WarbandAxe = "weapon/warband_axe";
+	public const string MilitiaPike = "weapon/militia_pike";
+	public const string ArcheryLongbow = "weapon/archery_longbow";
+	public const string SlingStone = "weapon/sling_stone";
+	public const string FoundryBoltThrower = "weapon/foundry_bolt_thrower";
+	public const string MenderStaff = "weapon/mender_staff";
+	public const string StandardPole = "weapon/standard_pole";
+	public const string BastionHammer = "weapon/bastion_hammer";
+	public const string BoarTusks = "weapon/boar_tusks";
+	public const string GiantFists = "weapon/giant_fists";
+	public const string WorkerPick = "weapon/worker_pick";
+	public const string DuelistsRapier = "weapon/duelists_rapier";
+	public const string RaidersBlade = "weapon/raiders_blade";
+	public const string HarpoonersHarpoon = "weapon/harpooners_harpoon";
+	public const string AshAdeptsCinderbolt = "weapon/ash_adepts_cinderbolt";
+	public const string ArbalestiersCrossbow = "weapon/arbalestiers_crossbow";
+	public const string DrummersMaul = "weapon/drummers_maul";
+	public const string RooksKnives = "weapon/rooks_knives";
+	public const string AlmasMaul = "weapon/almas_maul";
+	public const string DuskWolfFangs = "weapon/dusk_wolf_fangs";
+	public const string MireStalkerClaws = "weapon/mire_stalker_claws";
+	public const string CragSentinelFists = "weapon/crag_sentinel_fists";
 }
 
 public static class UpgradeIds
@@ -108,10 +173,67 @@ public static class ItemIds
 	public const string DeepGranaries = "item/deep_granaries";
 	public const string WardensWrit = "item/wardens_writ";
 	public const string MusterBell = "item/muster_bell";
+	public const string SigilOfTheFlank = "item/sigil_of_the_flank";
+	public const string QuartermastersLedger = "item/quartermasters_ledger";
+	public const string WardedPlate = "item/warded_plate";
+	public const string HuntersPurse = "item/hunters_purse";
+	public const string DeepCellars = "item/deep_cellars";
+	public const string RelentlessMarch = "item/relentless_march";
 }
 
 public static class VfxIds
 {
+	public const string BurstEmber = "vfx/burst_ember";
+	public const string BurstIron = "vfx/burst_iron";
+	public const string BurstQuake = "vfx/burst_quake";
+	public const string BurstHoly = "vfx/burst_holy";
+	public const string BurstMana = "vfx/burst_mana";
+	public const string GlowLedger = "vfx/glow_ledger";
+	public const string BurstWind = "vfx/burst_wind";
+	public const string AuraWard = "vfx/aura_ward";
+	public const string AuraBanner = "vfx/aura_banner";
+	public const string GlowMend = "vfx/glow_mend";
+	public const string BurstGrit = "vfx/burst_grit";
+	public const string BurstBolt = "vfx/burst_bolt";
+	public const string BurstGem = "vfx/burst_gem";
+	public const string CastGroundingShout = "vfx/cast_grounding_shout";
+	public const string CastHoldFast = "vfx/cast_hold_fast";
+	public const string CastShieldBash = "vfx/cast_shield_bash";
+	public const string CastEmberLance = "vfx/cast_ember_lance";
+	public const string CastCinderfield = "vfx/cast_cinderfield";
+	public const string CastBackdraft = "vfx/cast_backdraft";
+	public const string CastRequisition = "vfx/cast_requisition";
+	public const string CastForcedMarch = "vfx/cast_forced_march";
+	public const string CastEmergencyLevy = "vfx/cast_emergency_levy";
+	public const string CastMend = "vfx/cast_mend";
+	public const string CastWardingAegis = "vfx/cast_warding_aegis";
+	public const string CastStandardAura = "vfx/cast_standard_aura";
+	public const string CastBeginConstruction = "vfx/cast_begin_construction";
+	public const string CastGather = "vfx/cast_gather";
+	public const string CastRaiseShieldbearer = "vfx/cast_raise_shieldbearer";
+	public const string CastRaiseAxeman = "vfx/cast_raise_axeman";
+	public const string CastRaiseSpearMilitia = "vfx/cast_raise_spear_militia";
+	public const string CastRaiseBowman = "vfx/cast_raise_bowman";
+	public const string CastRaiseSlinger = "vfx/cast_raise_slinger";
+	public const string CastRaiseBoltThrower = "vfx/cast_raise_bolt_thrower";
+	public const string CastRaiseMender = "vfx/cast_raise_mender";
+	public const string CastRaiseStandardBearer = "vfx/cast_raise_standard_bearer";
+	public const string CastRaiseWarder = "vfx/cast_raise_warder";
+	public const string CastRaiseWorker = "vfx/cast_raise_worker";
+	public const string CastRaiseDuelist = "vfx/cast_raise_duelist";
+	public const string CastRaiseRaider = "vfx/cast_raise_raider";
+	public const string CastRaiseHarpooner = "vfx/cast_raise_harpooner";
+	public const string CastRaiseAshAdept = "vfx/cast_raise_ash_adept";
+	public const string CastRaiseArbalestier = "vfx/cast_raise_arbalestier";
+	public const string CastRaiseDrummer = "vfx/cast_raise_drummer";
+	public const string CastEmberBolt = "vfx/cast_ember_bolt";
+	public const string CastWarDrums = "vfx/cast_war_drums";
+	public const string CastHamstring = "vfx/cast_hamstring";
+	public const string CastSmokeStep = "vfx/cast_smoke_step";
+	public const string CastCull = "vfx/cast_cull";
+	public const string CastCallTheLevy = "vfx/cast_call_the_levy";
+	public const string CastSteadyHands = "vfx/cast_steady_hands";
+	public const string CastSecondWind = "vfx/cast_second_wind";
 }
 
 public static class WaterProfileIds
