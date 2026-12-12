@@ -1,4 +1,4 @@
-﻿namespace Realm.Maps;
+namespace Realm.Maps;
 
 using System;
 using System.Globalization;
@@ -1585,7 +1585,9 @@ public partial class MapScript : IWasmModule, ILobbyScript
 		}
 	}
 
-	private void HandleSpellCast(UnitId caster, string abilityId, Vector3 position)
+	// The engine passes the entity the spell was aimed at after the position; melee's abilities act on the point
+	// they were cast at, so the target is not read here.
+	private void HandleSpellCast(UnitId caster, string abilityId, Vector3 position, UnitId target)
 	{
 		if (!caster.IsValid) return;
 
