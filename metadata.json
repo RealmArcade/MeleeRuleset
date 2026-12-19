@@ -1,11 +1,11 @@
 {
-  "license": "https://www.realm-game.com/RealmPlatform_UGC_License_v2.txt",
+  "license": "https://www.realm-game.com/RealmPlatform_UGC_License.txt",
   "GameBuildNumber": "v0.0.7",
   "EngineGeneration": 1,
   "Strings": {},
   "MapProperties": {
     "MapName": "Melee Ruleset",
-    "MapDescription": "The melee ruleset: one hero, buildings that raise an army from their mana, relics bought at the Nexus, and a Nexus to break. Terrain and models are composed from a sub-archive.",
+    "MapDescription": "Melee RTS: You control a hero, gather resources, construct buildings,  raise an army, and destroy your enemy.",
     "Author": "Realm",
     "DiscordServerInviteLink": null,
     "SuggestedPlayers": "2-4",
@@ -32,8 +32,6 @@
     "HowToPlayObjective": "Destroy the enemy Nexus.\n\nYour hero is the only unit you command. Begin Construction places a construction site for 100 wood and draws three buildings from the shared deck into the command grid of your hero and Nexus: pick one, then right-click the site to raise it. A raised building produces soldiers automatically from its mana, with every soldier matching your hero's level. Spend gold at your Nexus on relics.",
     "Version": "1.0.0",
     "Changelog": null,
-    "PlayerSlots": null,
-    "Teams": null,
     "Tags": [
       "Melee",
       "Ruleset"
